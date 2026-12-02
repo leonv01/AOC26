@@ -30,7 +30,7 @@ int main(void)
         }
         else 
         {
-            map[element] = 0;
+            map[element] = 1;
         }
     });
     
