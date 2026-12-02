@@ -19,7 +19,7 @@ int main(void)
     auto map = std::unordered_map<std::string, int>();
     
     // read file into vector
-    read_file("/home/leonv/Projects/AOC26/src/day_1/input.txt", data);
+    FileData::readFile("input/input_day1.txt", data);
 
     // count each id
     std::for_each(data.begin(), data.end(), [&map](std::string element){

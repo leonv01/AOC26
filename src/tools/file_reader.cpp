@@ -3,7 +3,7 @@
 #include <fstream>
 #include <iostream>
 
-void read_file(const std::string path, std::vector<std::string> &data)
+void FileData::readFile(const std::string path, std::vector<std::string> &data)
 {
     std::ifstream f(path);
 

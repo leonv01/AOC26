@@ -13,16 +13,26 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -g")
 endif()
 
-file(GLOB_RECURSE CORE_SOURCES CONFIGURE_DEPENDS "src/day_1/*.cpp")
-add_library(aoc_core STATIC ${CORE_SOURCES})
-target_include_directories(aoc_core PUBLIC src)
+file(GLOB AOC_INPUT CONFIGURE_DEPENDS 
+    "${CMAKE_CURRENT_SOURCE_DIR}/input/*"
+)
 
-# Tools emulator library 
 file(GLOB_RECURSE TOOL_SOURCES CONFIGURE_DEPENDS "src/tools/*.cpp")
 add_library(aoc_tools STATIC ${TOOL_SOURCES})
 target_include_directories(aoc_tools PUBLIC src)
 
-target_link_libraries(aoc_core PUBLIC aoc_tools)
+file(GLOB_RECURSE MAIN_SOURCES "src/main/*.cpp")
 
-add_executable(AOC26 src/day_1/main.cpp)
-target_link_libraries(AOC26 PRIVATE aoc_core aoc_tools)
+foreach(MAIN_SOURCE ${MAIN_SOURCES})
+    get_filename_component(MAIN_NAME ${MAIN_SOURCE} NAME_WE)
+
+    add_executable(${MAIN_NAME} ${MAIN_SOURCE})
+    target_link_libraries(${MAIN_NAME} PRIVATE aoc_tools)
+endforeach()
+
+if(AOC_INPUT)
+    add_custom_target(copy_input_data ALL
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/input"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${AOC_INPUT} "${CMAKE_CURRENT_BINARY_DIR}/input"
+    )
+endif()

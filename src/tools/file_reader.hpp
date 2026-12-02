@@ -4,6 +4,8 @@
 #include <vector>
 #include <string>
 
-void read_file(const std::string path, std::vector<std::string> &data);
+struct FileData{
+    static void readFile(const std::string path, std::vector<std::string> &data);
+};
 
 #endif // AOC26_TOOLS_FILE_READER_HPP_
