@@ -1,7 +1,6 @@
 cmake_minimum_required(VERSION 3.26)
 project(AOC26 CXX)
 
-# Set the C standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
